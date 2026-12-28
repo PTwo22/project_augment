@@ -42,34 +42,34 @@ def find_aruco_markers(img, marker_size=6, total_markers=250, draw=True):
 
 def augment_aruco(bbox, id, img, img_aug, draw_id=True):
 
-    # tl = bbox[0][0][0], bbox[0][0][1]
-    # tr = bbox[0][1][0], bbox[0][1][1]
-    # br = bbox[0][2][0], bbox[0][2][1]
-    # bl = bbox[0][3][0], bbox[0][3][1]
+    tl = bbox[0][0][0], bbox[0][0][1]
+    tr = bbox[0][1][0], bbox[0][1][1]
+    br = bbox[0][2][0], bbox[0][2][1]
+    bl = bbox[0][3][0], bbox[0][3][1]
 
-    corners = bbox[0]
-    tl = (int(corners[0][0]), int(corners[0][1]))
-    tr = (int(corners[1][0]), int(corners[1][1]))
-    br = (int(corners[2][0]), int(corners[2][1]))
-    bl = (int(corners[3][0]), int(corners[3][1]))
+    # corners = bbox[0]
+    # tl = (int(corners[0][0]), int(corners[0][1]))
+    # tr = (int(corners[1][0]), int(corners[1][1]))
+    # br = (int(corners[2][0]), int(corners[2][1]))
+    # bl = (int(corners[3][0]), int(corners[3][1]))
     
     height, width, channels = img_aug.shape
 
-    # pts1 = np.array([tl, tr, br, bl])
-    pts1 = np.float32([tl, tr, br, bl])
+    pts1 = np.array([tl, tr, br, bl])
+    # pts1 = np.float32([tl, tr, br, bl])
     pts2 = np.float32([[0,0], [width,0], [width,height], [0,height]])
 
     matrix, _ = cv2.findHomography(pts2, pts1)
     img_out = cv2.warpPerspective(img_aug, matrix, (img.shape[1], img.shape[0]))
 
-    cv2.fillConvexPoly(img, pts1.astype(np.int32), (0,0,0)) # make it black so we can combine with img_out
+    cv2.fillConvexPoly(img, pts1.astype(int), (0,0,0)) # make it black so we can combine with img_out
 
     img_out = img + img_out
 
     if draw_id:
-        # cv2.putText(img_out, str(id), tl, cv2.FONT_HERSHEY_PLAIN, 2, (255,0,255), 2)
-        label = str(int(np.asarray(id).flat[0]))
-        cv2.putText(img_out, label, tl, cv2.FONT_HERSHEY_PLAIN, 2, (255, 0, 255), 2)
+        cv2.putText(img_out, str(id), (int(tl[0]), int(tl[1])), cv2.FONT_HERSHEY_PLAIN, 2, (255,0,255), 2)
+        # label = str(int(np.asarray(id).flat[0]))
+        # cv2.putText(img_out, label, tl, cv2.FONT_HERSHEY_PLAIN, 2, (255, 0, 255), 2)
         
     return img_out
     
