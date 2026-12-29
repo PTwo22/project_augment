@@ -87,11 +87,11 @@ def main():
         if len(aruco_found[0]) != 0:
              for bbox, id in zip(aruco_found[0], aruco_found[1]):
                 # print(bbox, id)
-                if int(id) in aug_dict.keys():
+                if int(id) in aug_dict.keys(): # may replace with int(id[0])
                     img = augment_aruco(bbox, id, img, aug_dict[int(id)])
 
         cv2.imshow("Image", img)
-        cv2.waitKey(1)
+        # cv2.waitKey(1)
 
         if cv2.waitKey(1) & 0xFF == ord("q"):
                 break
